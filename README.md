@@ -1,4 +1,4 @@
-# Stable Group-Relative RL Fine-Tuning for Robot Policies
+# Mechanistic Diagnosis and Stabilization of Group-Relative RL for Robot Manipulation
 
 Research codebase for making GRPO-style critic-free RL fine-tuning stable for robot
 control. See [`docs/roadmap.md`](docs/roadmap.md) for the full research roadmap (background,

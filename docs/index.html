@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finding and Fixing GRPO's Collapse in Robot Manipulation</title>
+<title>Mechanistic Diagnosis and Stabilization of Group-Relative RL for Robot Manipulation</title>
 <meta name="description" content="Diagnosing why critic-free GRPO collapses when fine-tuning a robot manipulation policy, fixing it with a correctly-wired KL penalty, and hitting 70% success with no critic.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Finding and Fixing GRPO's Collapse in Robot Manipulation">
+<meta property="og:title" content="Mechanistic Diagnosis and Stabilization of Group-Relative RL for Robot Manipulation">
 <meta property="og:description" content="Diagnosing why critic-free GRPO collapses when fine-tuning a robot manipulation policy, fixing it with a correctly-wired KL penalty, and hitting 70% success with no critic.">
 <meta property="og:image" content="https://ayush010104.github.io/grpo-robot-manipulation/assets/og-preview.png">
 <meta property="og:url" content="https://ayush010104.github.io/grpo-robot-manipulation/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Finding and Fixing GRPO's Collapse in Robot Manipulation">
+<meta name="twitter:title" content="Mechanistic Diagnosis and Stabilization of Group-Relative RL for Robot Manipulation">
 <meta name="twitter:description" content="Diagnosing why critic-free GRPO collapses when fine-tuning a robot manipulation policy, fixing it with a correctly-wired KL penalty, and hitting 70% success with no critic.">
 <meta name="twitter:image" content="https://ayush010104.github.io/grpo-robot-manipulation/assets/og-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,7 +122,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
   <div class="mark">Ayush B. Patel<span>.</span></div>
 
   <header class="hero">
-    <h1>Finding and Fixing GRPO's Collapse in Robot Manipulation</h1>
+    <h1>Mechanistic Diagnosis and Stabilization of Group-Relative RL for Robot Manipulation</h1>
     <div class="hero-grid">
       <div>
         <p>Critic-free RL methods like GRPO promise a cheaper way to fine-tune robot policies &mdash; no value network to train or store. In practice, every critic-free method I tested <strong>collapsed to permanent 0% success</strong> within a few dozen iterations. I traced the collapse to a specific mechanism &mdash; a gradient-norm blowup under group-std normalization &mdash; fixed it by correctly wiring a KL-to-reference penalty that the standard GRPO recipe specifies but is usually never actually implemented, and, after finding the real bottleneck was somewhere else entirely, reached <strong>70% deterministic success with no critic at all</strong>.</p>
@@ -231,7 +231,7 @@ footer{padding-block:28px 40px; font-family:var(--mono); font-size:11.5px; color
     <p>Group-relative, critic-free RL fails on continuous robot control through a specific, traceable mechanism: a near-zero group-std denominator inflates noise into gradient-dominating outliers, and the resulting drift compounds every iteration it goes unchecked. A correctly-implemented KL-to-reference penalty &mdash; specified by the standard recipe, but rarely actually wired into the loss &mdash; stops that mechanism outright, and once it stops being the limiting factor, the behavior-cloning data quality becomes the real bottleneck. Fixing both took this pipeline from a 10% starting point to 70% with no critic at all. Closing the remaining gap to PPO's 100% &mdash; without PPO's critic &mdash; is the open question this project is chasing next.</p>
   </section>
 
-  <footer>&copy; 2026 Ayush Brijesh Patel &middot; Finding and Fixing GRPO's Collapse in Robot Manipulation</footer>
+  <footer>&copy; 2026 Ayush Brijesh Patel &middot; Mechanistic Diagnosis and Stabilization of Group-Relative RL for Robot Manipulation</footer>
 </div>
 </body>
 </html>
